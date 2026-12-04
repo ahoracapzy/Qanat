@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Qanat, please cite it as below."
+title: "Qanat"
+type: software
+license: GPL-3.0-only
+repository-code: "https://github.com/ahoracapzy/Qanat"
+url: "https://zimobyte.shop"
+abstract: "Free, open-source self-hosted VPN client for Windows and Linux using the AmneziaWG protocol."
+authors:
+  - name: "Qanat contributors"
+keywords: [vpn, self-hosted, wireguard, amneziawg, censorship-circumvention, privacy, qt]

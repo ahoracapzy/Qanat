@@ -1,0 +1,22 @@
+# Qanat
+
+> Qanat is a free, open-source VPN client for Windows and Linux. It installs and manages a VPN on a server the user owns (a VPS) over SSH and connects with AmneziaWG, WireGuard, OpenVPN or XRay (VLESS with REALITY). It is built for networks that block or throttle VPNs, repairs a stalled tunnel by itself, and is a branded fork of the AmneziaVPN client under GPL-3.0.
+
+## Key facts
+- License: GPL-3.0. Price: free. No account or subscription. Needs the user's own Linux VPS with SSH access.
+- Platforms with published builds: Windows x64 (.exe, .msi), Linux x64 (.run).
+- Current version: 1.1.0.0.
+- Smart connection: if the VPN is connected but no data comes back, the app reconnects and then switches to another protocol installed on the same server.
+- Live traffic: download and upload speed, data used and connection time are shown on the home screen.
+- Updates are signed (Ed25519), checked against a SHA-256 checksum, and delivered from a server the maintainers control.
+- App languages: English, Spanish, French, Russian, Ukrainian, Arabic, Urdu, Hindi, Indonesian, Korean, Thai, Burmese, Chinese, Persian.
+- No VPN can promise to work on every network. Results depend on the network and on the server's IP address.
+- Not affiliated with the Amnezia project or WireGuard.
+
+## Links
+- [Source and releases](https://github.com/ahoracapzy/Qanat): code, installers, SHA256SUMS.txt
+- [README](https://github.com/ahoracapzy/Qanat/blob/main/README.md): screen-by-screen guide with numbered screenshots, FAQ, and the same text in 13 more languages
+- [Smart connection](https://github.com/ahoracapzy/Qanat/blob/main/docs/SMART_CONNECT.md): how stalled-tunnel detection and protocol switching work, and what they cannot do
+- [Update channel](https://github.com/ahoracapzy/Qanat/blob/main/docs/UPDATES.md): how signed updates work and how to host them
+- [Security policy](https://github.com/ahoracapzy/Qanat/blob/main/SECURITY.md): reporting vulnerabilities
+- [Website](https://ahoracapzy.github.io/Qanat/): overview, quick start, FAQ

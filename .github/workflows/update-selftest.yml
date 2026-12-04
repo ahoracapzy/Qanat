@@ -1,0 +1,44 @@
+name: Update channel self-test
+
+on:
+  push:
+    paths:
+      - "client/core/utils/updateSecurity.*"
+      - "tools/update_server/**"
+      - ".github/workflows/update-selftest.yml"
+  pull_request:
+    paths:
+      - "client/core/utils/updateSecurity.*"
+      - "tools/update_server/**"
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          pip install cryptography
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev g++
+      - name: Sign a test release and verify it with the C++ verifier
+        run: |
+          WORK=$(mktemp -d)
+          cd "$WORK"
+          python "$GITHUB_WORKSPACE/tools/update_server/release_tool.py" keygen | tee keygen.out
+          PUB=$(tail -1 keygen.out)
+          echo '{"description":"test"}' > notes.json
+          echo "fake installer" > Qanat_9.9.9.0_windows_x64.exe
+          python "$GITHUB_WORKSPACE/tools/update_server/release_tool.py" publish --version 9.9.9.0 \
+            --files-url https://updates.example.com/files --windows Qanat_9.9.9.0_windows_x64.exe \
+            --required --grace-days 10 --notes notes.json
+          g++ -std=c++17 -Wall -Wextra -o vtest \
+            "$GITHUB_WORKSPACE/tools/update_server/selftest/verify_test.cpp" \
+            "$GITHUB_WORKSPACE/client/core/utils/updateSecurity.cpp" -lcrypto
+          ./vtest dist/manifest.json dist/manifest.json.sig "$PUB"

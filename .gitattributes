@@ -1,0 +1,13 @@
+deploy/data/windows/x64/tap/windows_7/OemVista.inf eol=crlf
+deploy/data/windows/x64/tap/windows_10/OemVista.inf eol=crlf
+deploy/data/windows/x32/tap/windows_7/OemVista.inf eol=crlf
+deploy/data/windows/x32/tap/windows_10/OemVista.inf eol=crlf
+client/3rd/* linguist-vendored
+client/android/gradlew.bat eol=crlf
+
+# Shell scripts must keep Unix line endings, also when checked out on Windows.
+# With Windows line endings a script copied to a Linux server fails with "bad interpreter".
+*.sh text eol=lf
+tools/update_server/*.sh text eol=lf
+client/tests/standalone/*.sh text eol=lf
+deploy/*.sh text eol=lf

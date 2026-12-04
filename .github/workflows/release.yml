@@ -1,0 +1,172 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: 6.10.1
+  QT_MIRROR: https://mirrors.ocf.berkeley.edu/qt/
+  UPDATE_PUBLIC_KEY: ${{ secrets.UPDATE_PUBLIC_KEY }}
+  UPDATE_BASE_URLS: ${{ vars.UPDATE_BASE_URLS }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set app version from the tag
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+            if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "The tag must look like v1.2.3.4, got $GITHUB_REF_NAME"
+              exit 1
+            fi
+            echo "AMNEZIAVPN_VERSION=$ver" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b7840a6733f49e2a39c4355260d2375063d39b61 # v3 branch head (2024-02-16, Node 20)
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: "qtremoteobjects qt5compat qtshadertools qthttpserver qtwebsockets"
+          dir: ${{ runner.temp }}
+          setup-python: "true"
+          tools: tools_ifw
+          set-env: "true"
+          aqtversion: "==3.3.0"
+          py7zrversion: "==0.22.*"
+          extra: "--base ${{ env.QT_MIRROR }}"
+
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        with:
+          arch: x64
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install WiX Toolset
+        shell: powershell
+        run: |
+          dotnet tool install --global wix --version 4.0.6
+          wix extension add -g WixToolset.UI.wixext/4.0.6
+          wix extension add -g WixToolset.Util.wixext/4.0.6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Conan
+        run: pip install "conan==2.28.0"
+
+      - name: Build installers
+        shell: cmd
+        env:
+          QT_INSTALL_DIR: ${{ runner.temp }}
+        run: |
+          set WIX_ROOT_PATH="%USERPROFILE%\.dotnet\tools"
+          deploy\build.bat --installer all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            deploy/build/*_windows_x64.exe
+            deploy/build/*_windows_x64.msi
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set app version from the tag
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+            if [[ ! "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "The tag must look like v1.2.3.4, got $GITHUB_REF_NAME"
+              exit 1
+            fi
+            echo "AMNEZIAVPN_VERSION=$ver" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@b7840a6733f49e2a39c4355260d2375063d39b61 # v3 branch head (2024-02-16, Node 20)
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: linux
+          target: desktop
+          arch: linux_gcc_64
+          modules: "qtremoteobjects qt5compat qtshadertools qthttpserver qtwebsockets"
+          dir: ${{ runner.temp }}
+          setup-python: "true"
+          tools: tools_ifw
+          set-env: "true"
+          aqtversion: "==3.3.0"
+          py7zrversion: "==0.22.*"
+          extra: "--base ${{ env.QT_MIRROR }}"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Conan and system packages
+        run: |
+          pip install "conan==2.28.0"
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-x11-0 libsecret-1-dev ninja-build
+
+      - name: Build installer
+        shell: bash
+        env:
+          QT_INSTALL_DIR: ${{ runner.temp }}
+        run: |
+          chmod +x deploy/build.sh deploy/data/linux/*.sh
+          deploy/build.sh --generator Ninja --installer all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: deploy/build/*_linux_x64.run
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Add stable file names and checksums
+        working-directory: dist
+        run: |
+          for f in *; do
+            alias=$(echo "$f" | sed -E 's/_[0-9]+(\.[0-9]+)+_/-/')
+            if [ "$alias" != "$f" ]; then cp "$f" "$alias"; fi
+          done
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: dist/*
+          generate_release_notes: true

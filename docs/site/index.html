@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qanat - free self-hosted VPN client for Windows and Linux</title>
+<meta name="description" content="Qanat is a free, open-source VPN client that sets up and connects to your own server. It uses AmneziaWG, a WireGuard-based protocol with obfuscation, for networks that block plain WireGuard.">
+<link rel="canonical" href="https://ahoracapzy.github.io/Qanat/">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0E0D18">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qanat">
+<meta property="og:title" content="Qanat - free self-hosted VPN client">
+<meta property="og:description" content="Open-source VPN client for Windows and Linux. Your server, your keys, AmneziaWG protocol.">
+<meta property="og:url" content="https://ahoracapzy.github.io/Qanat/">
+<meta property="og:image" content="https://ahoracapzy.github.io/Qanat/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Qanat",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Windows, Linux",
+  "softwareVersion": "1.1.0.0",
+  "featureList": ["Self-hosted VPN set up over SSH", "AmneziaWG obfuscated WireGuard", "Automatic reconnect and protocol switching when a tunnel stops passing data", "Live traffic speed", "Split tunneling", "KillSwitch", "Signed updates from your own server"],
+  "description": "Free, open-source VPN client that installs and manages a VPN on your own server over SSH and connects with the AmneziaWG protocol.",
+  "url": "https://ahoracapzy.github.io/Qanat/",
+  "downloadUrl": "https://github.com/ahoracapzy/Qanat/releases/latest",
+  "softwareHelp": "https://github.com/ahoracapzy/Qanat#quick-start",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "sameAs": ["https://github.com/ahoracapzy/Qanat", "https://t.me/zimobyte"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is Qanat?", "acceptedAnswer": {"@type": "Answer", "text": "A desktop VPN client for people who run their own VPN server. It sets the server up over SSH and then connects to it."}},
+    {"@type": "Question", "name": "Is Qanat free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under GPL-3.0. You only pay for your own VPS."}},
+    {"@type": "Question", "name": "Which protocol does Qanat use?", "acceptedAnswer": {"@type": "Answer", "text": "AmneziaWG by default, a WireGuard-based protocol with traffic obfuscation, plus other protocols the underlying client supports."}},
+    {"@type": "Question", "name": "Which operating systems are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Windows and Linux builds are published on the GitHub Releases page."}},
+    {"@type": "Question", "name": "How do I verify my download?", "acceptedAnswer": {"@type": "Answer", "text": "Compare the SHA-256 checksum of the file with the SHA256SUMS.txt file attached to the release. The in-app updater also verifies an Ed25519 signature."}},
+    {"@type": "Question", "name": "How do I set up a VPN on my own server (VPS)?", "acceptedAnswer": {"@type": "Answer", "text": "Install Qanat, choose Self-hosted VPN, then enter the server IP address, the SSH user and the SSH password or key. The app installs and configures the VPN over SSH, which usually takes a few minutes. You need a Linux VPS with a public IP address, for example Ubuntu 22.04."}},
+    {"@type": "Question", "name": "What is AmneziaWG and how is it different from WireGuard?", "acceptedAnswer": {"@type": "Answer", "text": "AmneziaWG is a WireGuard-based protocol that changes handshake and packet patterns so deep packet inspection has less to match. It keeps WireGuard's design and adds obfuscation settings, which helps on networks that block or throttle plain WireGuard."}},
+    {"@type": "Question", "name": "Is Qanat affiliated with AmneziaVPN?", "acceptedAnswer": {"@type": "Answer", "text": "No. Qanat is an independent, branded fork of the open-source AmneziaVPN client under GPL-3.0, with its own interface, DNS option and signed update channel. AmneziaWG is the name of the protocol it uses."}},
+    {"@type": "Question", "name": "Has Qanat had a security audit?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. There is no independent audit, so treat it like any open-source project: the full source is public for review, releases ship with SHA-256 checksums and updates are verified with an Ed25519 signature."}}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0E0D18;--surf:#15132A;--alt:#1D1B36;--line:#2A2748;--text:#F4F2FF;--muted:#A1A1AA;--lilac:#C4B5FD;--violet:#8B5CF6;--indigo:#4F46E5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--lilac)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.brand img{width:34px;height:34px}
+nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--text)}
+.hero{padding:56px 0 40px;display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center;background:radial-gradient(60% 60% at 80% 20%,rgba(124,92,255,.28),transparent)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 16px;letter-spacing:-1px}
+h1 span{background:linear-gradient(90deg,var(--lilac),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#D4D0F0;font-size:18px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.primary{background:#DDD6FE;color:#15132A}.btn.primary:hover{background:var(--lilac)}
+.btn.ghost{border-color:var(--violet);color:var(--text)}.btn.ghost:hover{background:var(--alt)}
+.hero img{width:100%;max-width:420px;justify-self:center;border-radius:14px;box-shadow:0 20px 60px rgba(79,70,229,.35)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 20px;letter-spacing:-.5px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--violet);display:flex;align-items:center;justify-content:center;font-weight:700}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:22px}
+.shots img{width:100%;border-radius:14px;border:1px solid var(--line)}
+details{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:#D4D0F0;margin:10px 0 0}
+code{background:var(--alt);padding:2px 7px;border-radius:6px;font-size:14px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:30px}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Qanat</a>
+  <nav><a href="#features">Features</a><a href="#start">Quick start</a><a href="#faq">FAQ</a><a href="https://github.com/ahoracapzy/Qanat">GitHub</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>The VPN client for <span>your own server</span></h1>
+    <p class="lead">Qanat sets up a VPN on your VPS over SSH and connects to it with AmneziaWG, a WireGuard-based protocol built to keep working on restrictive networks. Free and open source, no account needed.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/ahoracapzy/Qanat/releases/latest/download/Qanat-windows_x64.exe">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/ahoracapzy/Qanat/releases/latest/download/Qanat-linux_x64.run">Download for Linux</a>
+      <a class="btn ghost" href="https://github.com/ahoracapzy/Qanat">View source</a>
+    </div>
+  </div>
+  <img src="screenshots/home.png" alt="Qanat home screen while connected, with live download and upload speed" width="420" height="496">
+</div>
+
+<section id="features">
+  <h2>Why Qanat</h2>
+  <div class="grid">
+    <div class="card"><h3>Your server, your keys</h3><p>The VPN runs on a server you own. No provider sits between you and your traffic.</p></div>
+    <div class="card"><h3>Built for restrictive networks</h3><p>AmneziaWG obfuscates WireGuard handshakes and packet sizes so inspection has less to match.</p></div>
+    <div class="card"><h3>Split tunneling</h3><p>Send only the apps and sites you choose through the VPN.</p></div>
+    <div class="card"><h3>Repairs itself on blocked networks</h3><p>If the VPN says connected but no data comes back, Qanat reconnects and, if needed, switches to another protocol on your server.</p></div>
+    <div class="card"><h3>Live traffic</h3><p>Download and upload speed, data used and connection time on the home screen.</p></div>
+    <div class="card"><h3>Updates from your own server</h3><p>The update channel runs on a server you control, so updates do not depend on GitHub.</p></div>
+    <div class="card"><h3>Signed updates</h3><p>Updates are checked against an Ed25519 signature and a SHA-256 checksum before anything is installed.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>Quick start</h2>
+  <ol class="steps">
+    <li><b>Install Qanat</b> from the <a href="https://github.com/ahoracapzy/Qanat/releases/latest">latest release</a> and check the file against <code>SHA256SUMS.txt</code>.</li>
+    <li><b>Add your server.</b> Choose <i>Self-hosted VPN</i> and enter the server IP, SSH user and password or key. Or paste a <code>vpn://</code> key someone shared with you.</li>
+    <li><b>Press Connect.</b> Switch servers from the name at the bottom of the home screen.</li>
+  </ol>
+  <div class="shots">
+    <img src="screenshots/02-server-ssh.png" alt="Enter the server IP address and SSH login to set up your own VPN" loading="lazy">
+    <img src="screenshots/04-home-connected.png" alt="Connected home screen with live speed, data used and connection time" loading="lazy">
+    <img src="screenshots/06-protocols.png" alt="Choose the VPN protocol: AmneziaWG, XRay, OpenVPN" loading="lazy">
+    <img src="screenshots/08-connection.png" alt="Connection settings: auto-repair, automatic protocol switching, split tunneling, KillSwitch" loading="lazy">
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>What is Qanat?</summary><p>A desktop VPN client for people who run their own VPN server. It sets the server up over SSH and then connects to it.</p></details>
+  <details><summary>Is Qanat free?</summary><p>Yes. It is open source under GPL-3.0. You only pay for your own VPS.</p></details>
+  <details><summary>Which protocol does it use?</summary><p>AmneziaWG by default, plus other protocols the underlying client supports.</p></details>
+  <details><summary>Which operating systems are supported?</summary><p>Windows and Linux builds are published on the GitHub Releases page.</p></details>
+  <details><summary>How do I verify my download?</summary><p>Compare the SHA-256 checksum of the file with <code>SHA256SUMS.txt</code> from the same release. The in-app updater also verifies an Ed25519 signature.</p></details>
+  <details><summary>How do I set up a VPN on my own server (VPS)?</summary><p>Install Qanat, choose Self-hosted VPN, then enter the server IP address, the SSH user and the SSH password or key. The app installs and configures the VPN over SSH, which usually takes a few minutes. You need a Linux VPS with a public IP address, for example Ubuntu 22.04.</p></details>
+  <details><summary>What is AmneziaWG and how is it different from WireGuard?</summary><p>AmneziaWG is a WireGuard-based protocol that changes handshake and packet patterns so deep packet inspection has less to match. It keeps WireGuard's design and adds obfuscation settings, which helps on networks that block or throttle plain WireGuard.</p></details>
+  <details><summary>Is Qanat affiliated with AmneziaVPN?</summary><p>No. Qanat is an independent, branded fork of the open-source AmneziaVPN client under GPL-3.0, with its own interface, DNS option and signed update channel. AmneziaWG is the name of the protocol it uses.</p></details>
+  <details><summary>Has Qanat had a security audit?</summary><p>Not yet. There is no independent audit, so treat it like any open-source project: the full source is public for review, releases ship with SHA-256 checksums and updates are verified with an Ed25519 signature.</p></details>
+</section>
+</main>
+
+<footer>
+  Qanat is a branded fork of the <a href="https://github.com/amnezia-vpn/amnezia-client">AmneziaVPN client</a>, licensed GPL-3.0, and is not affiliated with the Amnezia project or WireGuard.
+  <br>Contact: <a href="mailto:zimobyte@gmail.com">zimobyte@gmail.com</a> &middot; <a href="https://t.me/zimobyte">Telegram</a> &middot; <a href="https://github.com/ahoracapzy/Qanat">GitHub</a>
+</footer>
+</div>
+</body>
+</html>
