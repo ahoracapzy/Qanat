@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # First upload of this project to a new, empty GitHub repository, in one go.
 #
-#   bash tools/first_upload.sh https://github.com/YOUR_NAME/qanat.git
+#   bash tools/first_upload.sh https://github.com/YOUR_NAME/qanat.git ["commit message"]
 #
-# It checks the project, makes one commit and pushes it. The commit message contains [skip ci],
-# so GitHub starts no workflow. Git will ask you to sign in to GitHub the first time.
+# It checks the project, makes one commit and pushes it. Safe to run again later: it uploads only
+# what changed. Without a message, the commit says "Update [skip ci]". The words [skip ci] stop
+# GitHub from starting a workflow. Git will ask you to sign in to GitHub the first time.
 set -euo pipefail
 
 REMOTE="${1:-}"
+MESSAGE="${2:-Qanat 1.1.0.0: self-hosted VPN client with smart connection, live traffic and own-server updates [skip ci]}"
+case "$MESSAGE" in *"[skip ci]"*) ;; *) MESSAGE="$MESSAGE [skip ci]" ;; esac
 if [ -z "$REMOTE" ]; then
-    echo "Usage: bash tools/first_upload.sh https://github.com/YOUR_NAME/qanat.git" >&2
+    echo "Usage: bash tools/first_upload.sh https://github.com/YOUR_NAME/qanat.git [\"commit message\"]" >&2
     exit 2
 fi
 
@@ -51,7 +54,23 @@ if [ -z "$(git config user.email || true)" ]; then
     git config user.email "${GIT_EMAIL:-${owner}@users.noreply.github.com}"
 fi
 
-say "3/5 Making one commit"
+say "3/5 Connecting to GitHub"
+if git remote get-url origin >/dev/null 2>&1; then
+    git remote set-url origin "$REMOTE"
+else
+    git remote add origin "$REMOTE"
+fi
+# If the repository already has files (an earlier upload), line this folder up with it first, so
+# only the differences are sent, whichever folder this copy of the project was unpacked into.
+if git ls-remote --exit-code --heads origin main >/dev/null 2>&1; then
+    git fetch -q origin main
+    if ! git rev-parse -q --verify HEAD >/dev/null 2>&1 || ! git merge-base --is-ancestor origin/main HEAD; then
+        git reset -q --mixed origin/main
+        echo "Lined up with the files already on GitHub."
+    fi
+fi
+
+say "4/5 Making one commit"
 git add -A
 # Safety net: the signing key must never be uploaded.
 if git diff --cached --name-only | grep -Eq '(^|/)update_private\.key$|\.pem$|\.pfx$|\.p12$'; then
@@ -61,14 +80,8 @@ fi
 if git diff --cached --quiet && git rev-parse -q --verify HEAD >/dev/null; then
     echo "Nothing new to commit."
 else
-    git commit -q -m "Qanat 1.1.0.0: self-hosted VPN client with smart connection, live traffic and own-server updates [skip ci]"
-fi
-
-say "4/5 Connecting to GitHub"
-if git remote get-url origin >/dev/null 2>&1; then
-    git remote set-url origin "$REMOTE"
-else
-    git remote add origin "$REMOTE"
+    git commit -q -m "$MESSAGE"
+    echo "Changed files in this commit: $(git show --name-only --format= HEAD | wc -l | tr -d ' ')"
 fi
 
 say "5/5 Uploading (a sign-in window may open)"

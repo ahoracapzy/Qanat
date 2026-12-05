@@ -253,11 +253,15 @@ def check_secrets():
         # a secret file that is git-ignored is fine to have on disk
         name = item.split(" ")[0]
         try:
-            res = subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT, timeout=10)
+            res = subprocess.run(["git", "check-ignore", "-q", name], cwd=ROOT, timeout=10, stderr=subprocess.DEVNULL)
             if res.returncode == 0:
                 ignored_ok.append(item)
+                continue
         except (OSError, subprocess.SubprocessError):
             pass
+        # Not a git repository yet (nothing can be committed): trust the .gitignore line.
+        if not (ROOT / ".git").exists() and pathlib.Path(name).name in {l.strip() for l in gitignore.splitlines()}:
+            ignored_ok.append(item)
     real = [item for item in found if item not in ignored_ok]
     if real:
         for item in real:

@@ -37,6 +37,26 @@ for p in ${CHECK_PORTS:-80 443}; do
     fi
 done
 
+# If nginx already serves this domain (a server that hosts other projects), do not add a second,
+# conflicting site. The existing one only needs a new folder.
+NGINX_BIN="${NGINX_BIN:-nginx}"
+if command -v "$NGINX_BIN" >/dev/null 2>&1; then
+    if "$NGINX_BIN" -T 2>/dev/null | grep -Eq "^[[:space:]]*server_name[^;]*[[:space:]]${domain//./\\.}[[:space:];]"; then
+        cat >&2 <<MSG
+
+nginx on this server already answers for ${domain}. Running this script would add a second,
+conflicting site, so it stops here and changes nothing.
+
+Use the existing site instead:
+  1. See which folder it serves:   nginx -T | grep -B2 -A12 "server_name.*${domain}"
+  2. Create the folder inside it:  mkdir -p <that folder>/${slug}/files
+  3. Upload with deploy.sh to:     <that folder>/${slug}
+The update address stays  https://${domain}/${slug}
+MSG
+        exit 1
+    fi
+fi
+
 echo "Installing nginx and certbot..."
 DEBIAN_FRONTEND=noninteractive apt-get update -y
 DEBIAN_FRONTEND=noninteractive apt-get install -y nginx certbot python3-certbot-nginx
