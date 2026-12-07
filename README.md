@@ -28,7 +28,7 @@ Use Qanat as a self-hosted VPN app with a graphical interface, as a WireGuard cl
 
 Always download from this repository's [Releases page](https://github.com/ahoracapzy/Qanat/releases) and check the file before you run it (see [Verify your download](#verify-your-download)).
 
-| | |
+| Qanat at a glance | |
 |---|---|
 | **Price** | Free |
 | **License** | GPL-3.0, open source |
@@ -36,7 +36,7 @@ Always download from this repository's [Releases page](https://github.com/ahorac
 | **Protocols** | AmneziaWG, WireGuard, OpenVPN, XRay (VLESS with REALITY) |
 | **Account needed** | No |
 | **Server** | Your own VPS (Linux, SSH access), set up by the app |
-| **App languages** | English, Español, Français, Русский, Українська, العربية, اردو, हिन्दी, Bahasa Indonesia, 한국어, ไทย, မြန်မာ, 中文, فارسی |
+| **App languages** | English · Español · Français · Русский · Українська · ‎العربية‎ · ‎اردو‎ · हिन्दी · Bahasa Indonesia · 한국어 · ไทย · မြန်မာ · 中文 · ‎فارسی‎ |
 | **Updates** | Signed, delivered from a server you control |
 
 ## Why Qanat
